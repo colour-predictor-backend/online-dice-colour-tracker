@@ -76,9 +76,7 @@
 }
 
 #odct-root .odct-context,
-#odct-root .odct-actions,
-#odct-root .odct-log-colors,
-#odct-root .odct-history {
+#odct-root .odct-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
@@ -103,6 +101,16 @@
   background: #6942a5;
   border-color: #9c7bc8;
   font-weight: 700;
+}
+
+#odct-root .odct-add-roll {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px;
+  color: #f7f5ff;
+  background: #332944;
+  border: 1px solid #75658c;
+  border-radius: 6px;
 }
 
 #odct-root .odct-result {
@@ -143,9 +151,15 @@
 }
 
 #odct-root .odct-history {
-  min-height: 24px;
-  max-height: 88px;
-  overflow-y: auto;
+  display: grid;
+  gap: 4px;
+  max-height: 148px;
+  overflow: auto;
+}
+
+#odct-root .odct-roll-row {
+  display: flex;
+  gap: 4px;
 }
 
 #odct-root .odct-clear {

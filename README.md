@@ -1,6 +1,6 @@
 # Online Dice Colour Tracker
 
-A Chrome/Chromium extension for tracking purple, blue, green, yellow, red, and orange outcomes on [Online Dice](https://www.online-dice.com/).
+A Chrome/Chromium extension for tracking purple, blue, green, yellow, red, and orange dice on [Online Dice](https://www.online-dice.com/).
 
 ## Install
 
@@ -10,9 +10,10 @@ A Chrome/Chromium extension for tracking purple, blue, green, yellow, red, and o
 
 ## Use
 
-- Choose the previous four colours and select **Predict**. Repeated colours are allowed.
-- **Use latest 4** fills the selectors from the most recently tracked outcomes.
-- The extension tries to log colours when the page changes an accessible label or `data-color`/`data-result` value containing a colour name. If the site does not expose results that way, click a colour under **Log a colour manually** after each result.
-- History is saved locally in the browser, limited to the latest 2,000 outcomes. **Clear saved history** removes it.
+- The extension scans page text, accessible labels, and color-related data/class attributes for four-colour rolls when the page loads and when its content changes.
+- Enter one four-dice roll and select **Predict next colour**. Repeated colours are allowed. The estimate uses outcomes from historical rolls that match all four entered colours; if none match, it uses overall history.
+- **Use latest roll** fills the selectors from the most recently tracked roll. Select a roll and click **Add this roll to history** to record it manually.
+- History is saved locally in the browser, limited to the latest 2,000 rolls. **Clear saved history** removes it.
+- Automatic scanning can only read results exposed in the page's text or accessible/data/class labels. It cannot read results drawn only as pixels or canvas; use manual history entry if the page does not expose readable roll history.
 
-The estimate uses the tracked next-colour frequencies for matching four-colour sequences, with a small smoothing adjustment. If there are no matching sequences, it uses overall tracked frequencies. This is descriptive history, not a reliable prediction: independent or random dice rolls cannot be known in advance.
+The estimate counts the four colours in the roll after each matching historical roll, with a small smoothing adjustment. It is descriptive history, not a reliable prediction: independent or random dice rolls cannot be known in advance.
