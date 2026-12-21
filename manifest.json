@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Online Dice Colour Tracker",
+  "version": "1.0.0",
+  "description": "Track Online Dice colours and review historical next-colour frequencies.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.online-dice.com/*", "https://online-dice.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.online-dice.com/*", "https://online-dice.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
