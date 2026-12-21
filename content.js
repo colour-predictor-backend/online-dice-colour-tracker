@@ -30,6 +30,12 @@
       </div>
       <button class="odct-add-roll" type="button">Add this roll to history</button>
       <div class="odct-result" role="status" aria-live="polite">Scanning the page for readable four-colour rolls…</div>
+      <div class="odct-demo">
+        <label class="odct-label">Demo: show a matching pair</label>
+        <p class="odct-demo-note">Choose a colour to display two matching demo dice here. This does not affect the website.</p>
+        <div class="odct-demo-colors"></div>
+        <div class="odct-demo-result" role="status" aria-live="polite">No demo pair selected.</div>
+      </div>
       <div class="odct-history-heading">
         <span>History: <b class="odct-count">0</b> rolls</span>
         <span class="odct-detection">Scanning page…</span>
@@ -48,6 +54,17 @@
     contextContainer.append(select);
     return select;
   });
+
+  const demoColors = root.querySelector(".odct-demo-colors");
+  for (const color of COLORS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `odct-color odct-${color}`;
+    button.textContent = capitalize(color);
+    button.setAttribute("aria-label", `Show a double ${color} in the demo`);
+    button.addEventListener("click", () => showDemoPair(color));
+    demoColors.append(button);
+  }
 
   root.querySelector(".odct-minimize").addEventListener("click", (event) => {
     const body = root.querySelector(".odct-body");
@@ -98,6 +115,21 @@
 
   function showMessage(message) {
     root.querySelector(".odct-result").textContent = message;
+  }
+
+  function showDemoPair(color) {
+    const result = root.querySelector(".odct-demo-result");
+    const pair = document.createElement("div");
+    pair.className = "odct-demo-pair";
+    pair.setAttribute("aria-label", `Demo pair: ${color} and ${color}`);
+    for (let index = 0; index < 2; index += 1) {
+      const die = document.createElement("span");
+      die.className = `odct-demo-die odct-${color}`;
+      die.textContent = capitalize(color);
+      die.setAttribute("aria-hidden", "true");
+      pair.append(die);
+    }
+    result.replaceChildren(pair);
   }
 
   function readContext() {
